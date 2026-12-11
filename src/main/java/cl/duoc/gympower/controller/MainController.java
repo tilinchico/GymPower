@@ -4,6 +4,7 @@ import cl.duoc.gympower.model.Cliente;
 import cl.duoc.gympower.model.Inscripcion;
 import cl.duoc.gympower.model.Plan;
 import cl.duoc.gympower.repository.GymRepository;
+import cl.duoc.gympower.repository.IGymRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -15,7 +16,7 @@ import java.util.List;
 public class MainController {
 
     @FXML private Label lblTotalClientes;
-    @FXML private Label lblInscripcionesActivas; 
+    @FXML private Label lblInscripcionesActivas;
     @FXML private Label lblConDescuentoR4;
     @FXML private Label lblRecaudacionActiva;
 
@@ -37,7 +38,7 @@ public class MainController {
     @FXML private TableColumn<Inscripcion, String> colFinal;
     @FXML private TableColumn<Inscripcion, String> colEstado;
 
-    private final GymRepository repo = new GymRepository();
+    private final IGymRepository repo = new GymRepository();
 
     @FXML
     public void initialize() {

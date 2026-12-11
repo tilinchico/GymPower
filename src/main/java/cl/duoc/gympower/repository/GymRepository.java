@@ -10,7 +10,7 @@ import cl.duoc.gympower.model.Plan;
 import java.sql.SQLException;
 import java.util.List;
 
-public class GymRepository {
+public class GymRepository implements IGymRepository {
 
     private final ClienteDAO clienteDAO = new ClienteDAO();
     private final PlanDAO planDAO = new PlanDAO();
@@ -38,17 +38,13 @@ public class GymRepository {
         return inscripcionDAO.listarTodas();
     }
 
-    /**
-     * Regla de negocio R4: Si el cliente ya tiene 2 o mas planes activos
-     *  aplica 10% de descuento
-     */
     public Inscripcion registrarInscripcionConReglaR4(Cliente cliente, Plan plan) throws SQLException {
         if (cliente == null || plan == null) {
             throw new IllegalArgumentException("debe seleccionar un cliente y un plan");
         }
 
         int planesActivosPrevios = inscripcionDAO.contarPlanesActivosCliente(cliente.getRutCliente());
-        double descuento = (planesActivosPrevios >= 2) ? 10.0 : 0.0;
+        double descuento = (planesActivosPrevios >= 3) ? 10.0 : 0.0;
         int valorFinal = (int) Math.round(plan.getValorBase() * (1.0 - (descuento / 100.0)));
 
         Inscripcion nueva = new Inscripcion();
