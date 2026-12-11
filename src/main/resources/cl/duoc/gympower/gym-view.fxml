@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gympower.controller.MainController">
+    <children>
+        <Label layoutX="25.0" layoutY="14.0" text="GYMPOWER - Gestión de Clientes y Planes">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+        <Label layoutX="25.0" layoutY="48.0" text="CLIENTES REGISTRADOS" />
+        <Label fx:id="lblTotalClientes" layoutX="25.0" layoutY="68.0" text="0">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+        <Label layoutX="230.0" layoutY="48.0" text="INSCRIPCIONES ACTIVAS" />
+        <Label fx:id="lblInscripcionesActivas" layoutX="230.0" layoutY="68.0" text="0">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+        <Label layoutX="440.0" layoutY="48.0" text="CON DESCUENTO R4 (10%)" />
+        <Label fx:id="lblConDescuentoR4" layoutX="440.0" layoutY="68.0" text="0">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+        <Label layoutX="650.0" layoutY="48.0" text="RECAUDACIÓN ACTIVA" />
+        <Label fx:id="lblRecaudacionActiva" layoutX="650.0" layoutY="68.0" text="\$0">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+
+        <Label layoutX="25.0" layoutY="115.0" text="1. Nuevo Cliente">
+            <font><Font name="System Bold" size="14.0" /></font>
+        </Label>
+        <TextField fx:id="txtRut" layoutX="25.0" layoutY="145.0" prefWidth="260.0" promptText="RUT (ej: 18.234.567-9)" />
+        <TextField fx:id="txtNombre" layoutX="25.0" layoutY="180.0" prefWidth="260.0" promptText="Nombre completo" />
+        <TextField fx:id="txtTelefono" layoutX="25.0" layoutY="215.0" prefWidth="260.0" promptText="Teléfono" />
+        <TextField fx:id="txtCorreo" layoutX="25.0" layoutY="250.0" prefWidth="260.0" promptText="Correo" />
+        <Button layoutX="25.0" layoutY="290.0" mnemonicParsing="false" onAction="#onRegistrarCliente" prefWidth="260.0" text="Guardar Cliente" />
+
+        <Label layoutX="25.0" layoutY="345.0" text="2. Inscribir Plan (Regla R4)">
+            <font><Font name="System Bold" size="14.0" /></font>
+        </Label>
+        <ComboBox fx:id="cmbCliente" layoutX="25.0" layoutY="375.0" prefWidth="260.0" promptText="Seleccione cliente..." />
+        <ComboBox fx:id="cmbPlan" layoutX="25.0" layoutY="415.0" prefWidth="260.0" promptText="Seleccione plan..." />
+        <Label fx:id="lblVistaPreviaR4" layoutX="25.0" layoutY="455.0" prefHeight="55.0" prefWidth="260.0" text="Seleccione cliente y plan." wrapText="true" />
+        <Button layoutX="25.0" layoutY="520.0" mnemonicParsing="false" onAction="#onInscribirPlan" prefWidth="260.0" text="Registrar Inscripción" />
+
+        <TableView fx:id="tblInscripciones" layoutX="315.0" layoutY="115.0" prefHeight="465.0" prefWidth="710.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="45.0" text="ID" />
+                <TableColumn fx:id="colCliente" prefWidth="170.0" text="Cliente" />
+                <TableColumn fx:id="colPlan" prefWidth="180.0" text="Plan" />
+                <TableColumn fx:id="colBase" prefWidth="80.0" text="Base" />
+                <TableColumn fx:id="colDescuento" prefWidth="70.0" text="Dcto R4" />
+                <TableColumn fx:id="colFinal" prefWidth="85.0" text="Final" />
+                <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
+            </columns>
+        </TableView>
+        <Button layoutX="760.0" layoutY="595.0" mnemonicParsing="false" onAction="#onMarcarVencido" text="Marcar Vencido" />
+        <Button layoutX="885.0" layoutY="595.0" mnemonicParsing="false" onAction="#onEliminarInscripcion" text="Eliminar Inscripción" />
+    </children>
+</AnchorPane>
